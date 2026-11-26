@@ -1,0 +1,52 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>My Password Vault</h1>
+
+<p>Manage your saved website credentials.</p>
+
+<br>
+
+<a href="{% url 'add_password' %}" class="primary-btn">
+    + Add New Password
+</a>
+
+<br><br>
+
+<form method="GET">
+    <input
+        type="text"
+        name="q"
+        placeholder="Search websites..."
+        value="{{ query }}"
+    >
+    <button type="submit">Search</button>
+</form>
+
+{% for entry in passwords %}
+
+<div class="password-card">
+
+    <h3>{{ entry.website }}</h3>
+
+    <p>Username: {{ entry.username }}</p>
+
+    <br>
+
+    <a href="{% url 'view_password' entry.id %}">View</a>
+
+    <a href="{% url 'edit_password' entry.id %}">Edit</a>
+
+    <a href="{% url 'delete_password' entry.id %}">Delete</a>
+
+</div>
+
+{% empty %}
+
+<p>No saved passwords found.</p>
+
+{% endfor %}
+
+{% endblock %}

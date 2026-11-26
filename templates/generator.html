@@ -1,0 +1,78 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="password-card">
+
+    <h2>Password Generator</h2>
+
+    <p>Generate a strong random password.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Generate Password</button>
+    </form>
+
+    {% if password %}
+
+        <label for="generated-password">
+            Generated Password
+        </label>
+
+        <input
+            id="generated-password"
+            type="text"
+            value="{{ password }}"
+            readonly
+        >
+
+        <button
+            type="button"
+            onclick="copyGeneratedPassword()"
+        >
+            Copy Password
+        </button>
+
+    {% endif %}
+
+</div>
+
+<script>
+async function copyGeneratedPassword() {
+    const password = document.getElementById(
+        'generated-password'
+    );
+
+    try {
+        await navigator.clipboard.writeText(password.value);
+        alert('Password copied!');
+    } catch (error) {
+        alert('Unable to copy password.');
+    }
+}
+</script>
+
+{% endblock %}
+
+
+
+<!-- 
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Password Generator</h2>
+
+<p>Generate a random password.</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Generate Password</button>
+</form>
+
+{% if password %}
+    <input type="text" value="{{ password }}" readonly>
+{% endif %}
+
+{% endblock %} -->
