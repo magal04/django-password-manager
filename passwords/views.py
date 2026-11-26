@@ -207,13 +207,6 @@ def password_generator(request):
     })
 
 
-@login_required
-@never_cache
-def view_password(request, pk):
-    # Keep your existing view code here.
-    ...
-
-
 
 
 

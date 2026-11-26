@@ -54,25 +54,3 @@ async function copyGeneratedPassword() {
 </script>
 
 {% endblock %}
-
-
-
-<!-- 
-{% extends 'base.html' %}
-
-{% block content %}
-
-<h2>Password Generator</h2>
-
-<p>Generate a random password.</p>
-
-<form method="POST">
-    {% csrf_token %}
-    <button type="submit">Generate Password</button>
-</form>
-
-{% if password %}
-    <input type="text" value="{{ password }}" readonly>
-{% endif %}
-
-{% endblock %} -->
