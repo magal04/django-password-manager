@@ -11,3 +11,12 @@ db.sqlite3
 
 .pytest_cache/
 .coverage
+
+
+
+.env.*
+!.env.example
+
+.venv/
+*.sqlite3
+*.db
