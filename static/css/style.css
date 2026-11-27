@@ -109,3 +109,14 @@ footer {
     padding: 25px;
     color: #64748b;
 }
+
+
+
+/* All Django form errors */
+.errorlist,
+.errorlist li {
+    color: red !important;
+    font-size: 14px;
+    list-style: none;
+    padding: 0;
+}

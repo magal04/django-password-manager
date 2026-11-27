@@ -44,6 +44,15 @@ class RegisterForm(UserCreationForm):
             'password2'
         ]
 
+    def clean_email(self):
+        email = self.cleaned_data.get('email')
+
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError(
+                "An account with this email already exists."
+            )
+        return email
+
 
 class PasswordEntryForm(forms.ModelForm):
 
