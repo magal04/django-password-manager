@@ -1,10 +1,27 @@
 
-# Create your tests here.
+# -----------TEST------------------
+
+# Password encryption:
+#   Passwords can be encrypted and decrypted
+# Password generator:
+#   Generated passwords meet complexity requirements
+# Dashboard login:
+#   Unauthenticated users cannot access the dashboard
+# Dashboard access:
+#   Authenticated users can access their dashboard
+# User isolation:
+#   Users cannot access another user's passwords
+# Encrypted storage:
+#   Passwords are not stored as plain text
+# Password deletion:
+#   Users can delete their own passwords
+# Unauthorized deletion:
+#   Users cannot delete another user's passwords
+
 
 from django.test import TestCase
 from django.contrib.auth.models import User
 from django.urls import reverse
-
 from .models import PasswordEntry
 from .encryption import encrypt_password, decrypt_password
 from .generator import generate_password
@@ -60,26 +77,20 @@ class PasswordManagerTests(TestCase):
         self.assertEqual(response.status_code, 302)
 
     def test_user_can_access_dashboard(self):
-        self.client.login(
-            username='testuser',
-            password='TestPassword123!'
-        )
-
+        self.client.force_login(self.user)
+        
         response = self.client.get(
-            reverse('dashboard')
-        )
+        reverse('dashboard'))
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Example Website')
 
     def test_user_cannot_access_another_users_password(self):
-        self.client.login(
-            username='otheruser',
-            password='OtherPassword123!'
-        )
+        self.client.force_login(self.other_user)
+
 
         response = self.client.get(
-            reverse('view_password', args=[self.entry.id])
+        reverse('view_password', args=[self.entry.id])
         )
 
         self.assertEqual(response.status_code, 404)
@@ -91,10 +102,7 @@ class PasswordManagerTests(TestCase):
         )
 
     def test_user_can_delete_own_password(self):
-        self.client.login(
-            username='testuser',
-            password='TestPassword123!'
-        )
+        self.client.force_login(self.user)
 
         response = self.client.post(
             reverse('delete_password', args=[self.entry.id])
@@ -103,6 +111,21 @@ class PasswordManagerTests(TestCase):
         self.assertEqual(response.status_code, 302)
 
         self.assertFalse(
+            PasswordEntry.objects.filter(
+                id=self.entry.id
+            ).exists()
+        )
+
+    def test_user_cannot_delete_another_users_password(self):
+        self.client.force_login(self.other_user)
+
+        response = self.client.post(
+            reverse('delete_password', args=[self.entry.id])
+        )
+
+        self.assertEqual(response.status_code, 404)
+
+        self.assertTrue(
             PasswordEntry.objects.filter(
                 id=self.entry.id
             ).exists()
