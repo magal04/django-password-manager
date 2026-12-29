@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <h1>Check Your Email</h1>
+
+    <p>Your VaultSafe account has been created.</p>
+
+    <p>
+        We sent a verification email to:
+        <strong>{{ email }}</strong>
+    </p>
+
+    <p>
+        Open the email and follow the verification link
+        to activate your account.
+    </p>
+
+    <p>
+        The verification link expires after 24 hours.
+    </p>
+
+    <a href="{% url 'login' %}">Go to Login</a>
+</div>
+{% endblock %}

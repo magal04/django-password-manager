@@ -1,13 +1,29 @@
-{% extends 'base.html' %}
+
+{% extends "base.html" %}
 
 {% block content %}
-<h2>Create Account</h2>
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Register</button>
-</form>
+<div class="auth-container">
 
-<a href="{% url 'login' %}">Already have an account? Login</a>
+    <h1>Create Your VaultSafe Account</h1>
+
+    <p>Register to start managing your passwords securely.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Create Account
+        </button>
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">Log in</a>
+    </p>
+
+</div>
+
 {% endblock %}

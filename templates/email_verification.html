@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    {% if status == "confirm" %}
+
+        <h1>Verify Your Email</h1>
+
+        <p>Click below to activate your VaultSafe account.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit">Confirm My Email</button>
+        </form>
+
+    {% elif status == "success" %}
+
+        <h1>Email Verified!</h1>
+        <p>Your account is now active.</p>
+        <a href="{% url 'login' %}">Log In</a>
+
+    {% elif status == "already_verified" %}
+
+        <h1>Already Verified</h1>
+        <p>Your account has already been activated.</p>
+        <a href="{% url 'login' %}">Go to Login</a>
+
+    {% elif status == "expired" %}
+
+        <h1>Verification Link Expired</h1>
+        <p>Your verification link has expired.</p>
+        <a href="{% url 'register' %}">Return to Registration</a>
+
+    {% else %}
+
+        <h1>Verification Link Invalid</h1>
+        <p>The verification link could not be validated.</p>
+        <a href="{% url 'register' %}">Return to Registration</a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

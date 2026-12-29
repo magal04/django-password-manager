@@ -28,7 +28,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 
-# SECRET_KEY = 'django-insecure-7tacot-f)%sirdpbn)%0o*aigly*^)85q^*f$c!8xd+62ry-ld'
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
 
@@ -88,28 +87,6 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 
-# Database
-# https://docs.djangoproject.com/en/6.1/ref/settings/#databases
-
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
-#     }
-# }
-
-
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql',
-#         'NAME': 'password_manager_db',
-#         'USER': 'postgres',
-#         'PASSWORD': 'YOUR_POSTGRES_PASSWORD',
-#         'HOST': 'localhost',
-#         'PORT': '5432',
-#     }
-# }
-
 
 DATABASES = {
     'default': {
@@ -162,11 +139,11 @@ STATIC_URL = 'static/'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# MAILERS = {
+#     'default': {
+#         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+#     },
+# }
 
 
 LOGIN_URL = 'login'
@@ -190,3 +167,19 @@ AUTHENTICATION_BACKENDS = [
 AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = 1
 AXES_RESET_ON_SUCCESS = True
+
+
+# --------------------------------------------------
+# VERSION 1.0: EMAIL VERIFICATION
+# --------------------------------------------------
+
+# During development, print emails in the terminal.
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+DEFAULT_FROM_EMAIL = "VaultSafe <noreply@vaultsafe.local>"
+
+# Verification links expire after one day.
+EMAIL_VERIFICATION_TIMEOUT = 60 * 60 * 24
+
+
+
